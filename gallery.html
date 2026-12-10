@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Pur En Lonyo Cooperative</title>
+    <meta name="description" content="Explore photographs of activities, events, training and achievements at Pur En Lonyo Cooperative.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* =====================================
+           GALLERY PAGE
+        ===================================== */
+
+        .gallery-page {
+            font-family: 'DM Sans', sans-serif;
+            color: #333;
+            background: #f5f8f5;
+        }
+
+        .gallery-page * {
+            box-sizing: border-box;
+        }
+
+        .gallery-page .container {
+            width: min(1200px, 92%);
+            margin: auto;
+        }
+
+        /* HERO */
+
+        .gallery-hero {
+            position: relative;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            background:
+                linear-gradient(rgba(15, 48, 22, .78), rgba(15, 48, 22, .75)),
+                url("images/farm-hero.jpeg") center/cover no-repeat;
+            padding: 75px 20px;
+        }
+
+        .gallery-hero-content {
+            max-width: 750px;
+        }
+
+        .gallery-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #c8e6c9;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .gallery-hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(36px, 6vw, 58px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin: 0 0 16px;
+        }
+
+        .gallery-hero p {
+            color: rgba(255,255,255,.9);
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* INTRODUCTION */
+
+        .gallery-intro {
+            text-align: center;
+            max-width: 760px;
+            margin: auto;
+            padding: 65px 20px 30px;
+        }
+
+        .gallery-intro .section-label {
+            color: #2e7d32;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .gallery-intro h2 {
+            font-family: 'Manrope', sans-serif;
+            color: #173b20;
+            font-size: clamp(27px, 4vw, 36px);
+            margin: 12px 0;
+        }
+
+        .gallery-intro p {
+            color: #68756b;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* FILTERS */
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 25px 15px 35px;
+        }
+
+        .gallery-filter {
+            border: 1px solid #dce8dc;
+            background: #fff;
+            color: #415344;
+            border-radius: 30px;
+            padding: 11px 22px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .gallery-filter:hover,
+        .gallery-filter.active {
+            background: #1b5e20;
+            color: #fff;
+            border-color: #1b5e20;
+            box-shadow: 0 5px 15px rgba(27,94,32,.15);
+        }
+
+        /* GALLERY GRID */
+
+        .gallery-section {
+            padding: 10px 0 75px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-card {
+            position: relative;
+            min-width: 0;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(25, 60, 30, .07);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 14px 30px rgba(25, 60, 30, .13);
+        }
+
+        .gallery-image {
+            position: relative;
+            height: 255px;
+            overflow: hidden;
+            background: #e8eee8;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .gallery-card:hover .gallery-image img {
+            transform: scale(1.08);
+        }
+
+        .gallery-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 60%, rgba(0,0,0,.35));
+            pointer-events: none;
+        }
+
+        .gallery-zoom {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            color: #1b5e20;
+            background: #fff;
+            border-radius: 50%;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(5px);
+            transition: .3s ease;
+        }
+
+        .gallery-card:hover .gallery-zoom {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-card-content {
+            padding: 20px;
+        }
+
+        .gallery-category {
+            display: inline-block;
+            color: #2e7d32;
+            background: #edf6ed;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            margin-bottom: 11px;
+        }
+
+        .gallery-card-content h3 {
+            font-family: 'Manrope', sans-serif;
+            color: #173b20;
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .gallery-card-content p {
+            color: #778078;
+            font-size: 12px;
+            margin: 10px 0 0;
+        }
+
+        .gallery-view {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #2e7d32;
+            border-top: 1px solid #edf1ed;
+            padding: 14px 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .gallery-view i {
+            transition: transform .2s ease;
+        }
+
+        .gallery-card:hover .gallery-view i {
+            transform: translateX(5px);
+        }
+
+        .gallery-card.hidden {
+            display: none;
+        }
+
+        /* FEATURE STRIP */
+
+        .gallery-message {
+            background: #eaf3ea;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .gallery-message h2 {
+            font-family: 'Manrope', sans-serif;
+            color: #173b20;
+            font-size: 27px;
+            margin: 0 0 12px;
+        }
+
+        .gallery-message p {
+            color: #5e705f;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 22px;
+        }
+
+        .gallery-message a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: #1b5e20;
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .25s ease;
+        }
+
+        .gallery-message a:hover {
+            background: #2e7d32;
+            transform: translateY(-2px);
+        }
+
+        /* LIGHTBOX */
+
+        .gallery-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(8, 18, 10, .96);
+        }
+
+        .gallery-lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            width: min(1050px, 100%);
+            text-align: center;
+        }
+
+        .lightbox-image-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox-caption {
+            color: #fff;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        .lightbox-counter {
+            color: #c8e6c9;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            border: none;
+            cursor: pointer;
+            color: #fff;
+            background: rgba(255,255,255,.13);
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            transition: .2s ease;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: #2e7d32;
+        }
+
+        .lightbox-close {
+            top: 22px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            font-size: 21px;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            font-size: 19px;
+        }
+
+        .lightbox-prev {
+            left: 15px;
+        }
+
+        .lightbox-next {
+            right: 15px;
+        }
+
+        /* FLOATING WHATSAPP */
+
+        .gallery-whatsapp {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #25d366;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 27px;
+            text-decoration: none;
+            z-index: 100;
+            box-shadow: 0 5px 18px rgba(0,0,0,.2);
+            transition: .25s ease;
+        }
+
+        .gallery-whatsapp:hover {
+            transform: scale(1.08);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .gallery-hero {
+                min-height: 290px;
+                padding: 60px 18px;
+            }
+
+            .gallery-hero p {
+                font-size: 14px;
+            }
+
+            .gallery-intro {
+                padding-top: 45px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .gallery-image {
+                height: 245px;
+            }
+
+            .gallery-filters {
+                gap: 8px;
+            }
+
+            .gallery-filter {
+                padding: 9px 15px;
+                font-size: 11px;
+            }
+
+            .lightbox-prev {
+                left: 8px;
+            }
+
+            .lightbox-next {
+                right: 8px;
+            }
+
+            .lightbox-prev,
+            .lightbox-next {
+                width: 38px;
+                height: 38px;
+            }
+
+            .gallery-message h2 {
+                font-size: 23px;
+            }
+        }
+
+        
+        
+    </style>
+</head>
+
+<body class="gallery-page">
+
+    <!-- HEADER: SHARED MEMBERSHIP DESIGN -->
+
+    <header class="main-header">
+        <div class="container header-inner">
+
+            <a href="index.html" class="brand">
+                <img src="images/logo.jpeg" alt="Pur En Lonyo Logo">
+                <div class="brand-text">
+                    <strong>Pur En Lonyo</strong>
+                    <span>Oil Seed Growers Cooperative</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav id="primary-nav" class="primary-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="news.html">News & Updates</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="gallery-hero">
+            <div class="gallery-hero-content">
+                <div class="gallery-eyebrow">
+                    <i class="fas fa-camera"></i>
+                    OUR COOPERATIVE IN ACTION
+                </div>
+
+                <h1>Our Gallery</h1>
+
+                <p>
+                    A glimpse into our journey, activities, achievements
+                    and the people making a difference in our community.
+                </p>
+            </div>
+        </section>
+
+        <!-- INTRO -->
+
+        <section class="gallery-intro">
+            <span class="section-label">Moments That Matter</span>
+
+            <h2>Stories Through Pictures</h2>
+
+            <p>
+                From farmer training and community engagement to agricultural
+                exhibitions and cooperative activities, explore the moments
+                that tell our story.
+            </p>
+        </section>
+
+        <!-- FILTERS -->
+
+        <div class="gallery-filters" aria-label="Filter gallery images">
+            <button class="gallery-filter active" data-filter="all">All Activities</button>
+            <button class="gallery-filter" data-filter="events">Events & Exhibitions</button>
+            <button class="gallery-filter" data-filter="media">Media & Outreach</button>
+            <button class="gallery-filter" data-filter="training">Training</button>
+            <button class="gallery-filter" data-filter="equipment">Equipment</button>
+        </div>
+
+        <!-- GALLERY -->
+
+        <section class="gallery-section">
+            <div class="container">
+
+                <div class="gallery-grid" id="galleryGrid">
+
+                    <article class="gallery-card"
+                        data-category="events"
+                        data-title="Farmers Field Day organised by Lira District Local Government. The chief guest was the Lira District Woman Member of Parliament and Chairperson of Agriculture in Parliament."
+                        data-images="images/past12.jpeg,images/past14.jpeg,images/event1.jpeg">
+
+                        <div class="gallery-image">
+                            <img src="images/past14.jpeg" alt="Farmers Field Day organised by Lira District Local Government" loading="lazy">
+                            <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+                        </div>
+
+                        <div class="gallery-card-content">
+                            <span class="gallery-category">Events & Exhibitions</span>
+                            <h3>Farmers Field Day</h3>
+                            <p>Farmers showcasing agricultural activities and achievements.</p>
+                        </div>
+
+                        <div class="gallery-view">
+                            View photos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card"
+                        data-category="equipment"
+                        data-title="Post-harvest handling equipment exhibition at Lira Community Base Ground."
+                        data-images="images/past6.jpeg,images/past3.jpeg,images/past4.jpeg,images/4.jpeg,images/3.jpeg,images/2.jpeg,images/1.jpeg,images/past5.jpeg">
+
+                        <div class="gallery-image">
+                            <img src="images/past6.jpeg" alt="Post-harvest handling equipment exhibition" loading="lazy">
+                            <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+                        </div>
+
+                        <div class="gallery-card-content">
+                            <span class="gallery-category">Equipment</span>
+                            <h3>Post-Harvest Equipment Exhibition</h3>
+                            <p>Showcasing equipment supporting agricultural productivity.</p>
+                        </div>
+
+                        <div class="gallery-view">
+                            View photos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card"
+                        data-category="media"
+                        data-title="Interview with BBC at the cooperative office about the irrigation project."
+                        data-images="images/past10.jpeg">
+
+                        <div class="gallery-image">
+                            <img src="images/past10.jpeg" alt="BBC interview at cooperative office about irrigation project" loading="lazy">
+                            <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+                        </div>
+
+                        <div class="gallery-card-content">
+                            <span class="gallery-category">Media & Outreach</span>
+                            <h3>BBC Interview on Irrigation Project</h3>
+                            <p>Sharing the cooperative's irrigation project story.</p>
+                        </div>
+
+                        <div class="gallery-view">
+                            View photos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card"
+                        data-category="media"
+                        data-title="Sensitisation on markets and marketing at Voice of Lango FM, Lira."
+                        data-images="images/past9.jpeg">
+
+                        <div class="gallery-image">
+                            <img src="images/past9.jpeg" alt="Market and marketing sensitisation at Voice of Lango FM" loading="lazy">
+                            <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+                        </div>
+
+                        <div class="gallery-card-content">
+                            <span class="gallery-category">Media & Outreach</span>
+                            <h3>Market Sensitisation on Voice of Lango FM</h3>
+                            <p>Promoting market awareness and access to information.</p>
+                        </div>
+
+                        <div class="gallery-view">
+                            View photos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card"
+                        data-category="media"
+                        data-title="Awareness creation on production farming as a business at Dokolo FM."
+                        data-images="images/past8.jpeg">
+
+                        <div class="gallery-image">
+                            <img src="images/past8.jpeg" alt="Farming as a business awareness on Dokolo FM" loading="lazy">
+                            <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+                        </div>
+
+                        <div class="gallery-card-content">
+                            <span class="gallery-category">Media & Outreach</span>
+                            <h3>Farming as a Business on Dokolo FM</h3>
+                            <p>Encouraging farmers to approach agriculture as a business.</p>
+                        </div>
+
+                        <div class="gallery-view">
+                            View photos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card"
+                        data-category="equipment"
+                        data-title="Members receiving a maize thresher."
+                        data-images="images/11.jpeg,images/22.jpeg,images/44.jpeg,images/33.jpeg">
+
+                        <div class="gallery-image">
+                            <img src="images/past2.jpeg" alt="Cooperative members receiving a maize thresher" loading="lazy">
+                            <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+                        </div>
+
+                        <div class="gallery-card-content">
+                            <span class="gallery-category">Equipment</span>
+                            <h3>Maize Thresher Distribution</h3>
+                            <p>Members receiving agricultural equipment.</p>
+                        </div>
+
+                        <div class="gallery-view">
+                            View photos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card"
+                        data-category="training"
+                        data-title="Training cooperative members on financial literacy organised by CEPA."
+                        data-images="images/past7.jpeg">
+
+                        <div class="gallery-image">
+                            <img src="images/past7.jpeg" alt="Financial literacy training for cooperative members organised by CEPA" loading="lazy">
+                            <span class="gallery-zoom"><i class="fas fa-expand"></i></span>
+                        </div>
+
+                        <div class="gallery-card-content">
+                            <span class="gallery-category">Training</span>
+                            <h3>Financial Literacy Training</h3>
+                            <p>Building financial knowledge among cooperative members.</p>
+                        </div>
+
+                        <div class="gallery-view">
+                            View photos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- MESSAGE -->
+
+        <section class="gallery-message">
+            <h2>Be Part of Our Story</h2>
+
+            <p>
+                Our journey continues through the commitment of our farmers,
+                partners and community. Connect with us to learn more about
+                our activities and opportunities.
+            </p>
+
+            <a href="https://wa.me/256788852311" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp"></i>
+                Connect With Us
+            </a>
+        </section>
+
+    </main>
+
+    <!-- FOOTER: SHARED MEMBERSHIP DESIGN -->
+
+    <footer class="site-footer">
+          <div class="container">
+
+              <div class="footer-container">
+
+                  <div class="footer-column footer-about">
+                      <div class="footer-brand">
+                          <img src="images/logo.jpeg" alt="Pur En Lonyo Logo">
+                          <h3>Pur En Lonyo</h3>
+                      </div>
+
+                      <p>
+                          Itek Sub-County Pur En Lonyo Oil Seed Growers
+                          Cooperative Society Ltd. Working together
+                          for stronger farmers, better markets and
+                          sustainable agricultural development.
+                      </p>
+
+                      <div class="footer-socials">
+                          <a href="https://wa.me/256788852311"
+                            target="_blank" rel="noopener"
+                            aria-label="WhatsApp">
+                              <i class="fa-brands fa-whatsapp"></i>
+                          </a>
+                      </div>
+                  </div>
+
+                  <div class="footer-column">
+                      <h3>Quick Links</h3>
+                      <ul>
+                          <li><a href="index.html">Home</a></li>
+                          <li><a href="about.html">About Us</a></li>
+                          <li><a href="products.html">Our Products</a></li>
+                          <li><a href="membership.html">Membership</a></li>
+                          <li><a href="news.html">News & Updates</a></li>
+                          <li><a href="gallery.html">Gallery</a></li>
+                      </ul>
+                  </div>
+
+                  <div class="footer-column">
+                      <h3>Our Activities</h3>
+                      <ul>
+                          <li><a href="products.html">Produce Aggregation</a></li>
+                          <li><a href="products.html">Agricultural Inputs</a></li>
+                          <li><a href="about.html">Farmer Training</a></li>
+                          <li><a href="about.html">Farmer Empowerment</a></li>
+                      </ul>
+                  </div>
+
+                  <div class="footer-column">
+                      <h3>Contact Information</h3>
+                      <p>
+                          <i class="fa-solid fa-location-dot"></i>
+                          Agulutwoo Village, Itek Sub-County,
+                          Lira District, Uganda.
+                      </p>
+                      <p>
+                          <i class="fa-brands fa-whatsapp"></i>
+                          <a href="https://wa.me/256788852311"
+                            target="_blank" rel="noopener">
+                              +256 788 852 311
+                          </a>
+                      </p>
+                      <a href="https://wa.me/256788852311"
+                        class="footer-contact-btn"
+                        target="_blank" rel="noopener">
+                          Chat With Us <i class="fa-solid fa-arrow-right"></i>
+                      </a>
+                  </div>
+
+              </div>
+
+              <div class="footer-bottom">
+                  <p>
+                      &copy; 2026 Itek Sub-County Pur En Lonyo Oil Seed
+                      Growers Cooperative Society Limited. All rights reserved.
+                  </p>
+                  <p>Website developed by <strong>Ronald Alyao</strong></p>
+              </div>
+
+          </div>
+      </footer>
+
+    <!-- LIGHTBOX -->
+
+    <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="lightbox-content">
+            <div class="lightbox-image-wrap">
+                <img src="" alt="" class="lightbox-image" id="lightboxImage">
+            </div>
+
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+            <div class="lightbox-counter" id="lightboxCounter"></div>
+        </div>
+
+        <button class="lightbox-next" id="lightboxNext" aria-label="Next image">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <!-- FLOATING WHATSAPP -->
+
+    <a href="https://wa.me/256788852311"
+       class="gallery-whatsapp"
+       target="_blank"
+       rel="noopener"
+       aria-label="Contact us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        /* =====================================
+           MOBILE NAVIGATION
+        ===================================== */
+
+        const menuToggle = document.getElementById('menu-toggle');
+        const primaryNav = document.getElementById('primary-nav');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = primaryNav.classList.toggle('open');
+
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        primaryNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                primaryNav.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        /* =====================================
+           GALLERY FILTERS
+        ===================================== */
+
+        const filterButtons = document.querySelectorAll('.gallery-filter');
+        const galleryCards = document.querySelectorAll('.gallery-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(item => item.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.dataset.filter;
+
+                galleryCards.forEach(card => {
+                    const matches = filter === 'all' ||
+                        card.dataset.category === filter;
+
+                    card.classList.toggle('hidden', !matches);
+                });
+            });
+        });
+
+        /* =====================================
+           PHOTO LIGHTBOX
+        ===================================== */
+
+        const lightbox = document.getElementById('galleryLightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+
+        const closeButton = document.getElementById('lightboxClose');
+        const previousButton = document.getElementById('lightboxPrev');
+        const nextButton = document.getElementById('lightboxNext');
+
+        let currentImages = [];
+        let currentIndex = 0;
+        let currentTitle = '';
+        let previousFocus = null;
+
+        function showImage(index) {
+            if (!currentImages.length) return;
+
+            currentIndex = (index + currentImages.length) % currentImages.length;
+
+            lightboxImage.src = currentImages[currentIndex];
+            lightboxImage.alt = currentTitle;
+
+            lightboxCaption.textContent = currentTitle;
+
+            lightboxCounter.textContent =
+                `Photo ${currentIndex + 1} of ${currentImages.length}`;
+        }
+
+        function openGallery(card) {
+            currentImages = card.dataset.images.split(',').map(src => src.trim());
+            currentTitle = card.dataset.title;
+            currentIndex = 0;
+
+            previousFocus = document.activeElement;
+
+            showImage(0);
+
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            closeButton.focus();
+        }
+
+        function closeGallery() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+
+            lightboxImage.src = '';
+
+            if (previousFocus) previousFocus.focus();
+        }
+
+        galleryCards.forEach(card => {
+            card.addEventListener('click', () => openGallery(card));
+        });
+
+        closeButton.addEventListener('click', closeGallery);
+
+        previousButton.addEventListener('click', () => {
+            showImage(currentIndex - 1);
+        });
+
+        nextButton.addEventListener('click', () => {
+            showImage(currentIndex + 1);
+        });
+
+        lightbox.addEventListener('click', event => {
+            if (event.target === lightbox) {
+                closeGallery();
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (!lightbox.classList.contains('active')) return;
+
+            if (event.key === 'Escape') closeGallery();
+            if (event.key === 'ArrowLeft') showImage(currentIndex - 1);
+            if (event.key === 'ArrowRight') showImage(currentIndex + 1);
+        });
+    </script>
+    <script src="assistant.js"></script>
+
+</body>
+</html>

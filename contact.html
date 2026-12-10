@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Pur En Lonyo Cooperative</title>
+    <meta name="description" content="Contact Pur En Lonyo Oil Seed Growers Cooperative Society Ltd for membership, agricultural support, partnerships and general enquiries.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================
+           CONTACT PAGE
+        ===================================== */
+
+        .contact-page {
+            background: #f5f8f5;
+        }
+
+        /* HERO */
+        .contact-hero {
+            position: relative;
+            padding: 105px 20px;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(120deg, rgba(15, 55, 24, .94), rgba(27, 94, 32, .82)),
+                url("images/farm-hero.jpeg") center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .contact-hero-content {
+            max-width: 760px;
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 17px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 30px;
+            background: rgba(255,255,255,.1);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .contact-hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(34px, 5vw, 55px);
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .contact-hero h1 span {
+            color: #a5d6a7;
+        }
+
+        .contact-hero p {
+            max-width: 620px;
+            margin: auto;
+            color: rgba(255,255,255,.88);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* SECTION INTRO */
+        .contact-section {
+            padding: 75px 0;
+        }
+
+        .contact-heading {
+            max-width: 680px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .contact-heading > span {
+            display: inline-block;
+            color: #2e7d32;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .contact-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            color: #173b20;
+            font-size: clamp(27px, 4vw, 36px);
+            line-height: 1.25;
+            margin-bottom: 13px;
+        }
+
+        .contact-heading p {
+            color: #68756b;
+            line-height: 1.8;
+        }
+
+        /* CONTACT LAYOUT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .contact-info-card,
+        .contact-form-card {
+            background: #fff;
+            border: 1px solid #e8eee8;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 10px 35px rgba(23,59,32,.055);
+        }
+
+        .contact-info-card h3,
+        .contact-form-card h3 {
+            font-family: 'Manrope', sans-serif;
+            color: #173b20;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .contact-card-intro {
+            color: #718075;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        /* CONTACT DETAILS */
+        .contact-detail {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 17px 0;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .contact-detail:last-of-type {
+            border-bottom: none;
+        }
+
+        .contact-detail-icon {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #2e7d32;
+            background: #eaf4eb;
+            border-radius: 12px;
+            font-size: 17px;
+        }
+
+        .contact-detail-content strong {
+            display: block;
+            color: #263b2a;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .contact-detail-content p,
+        .contact-detail-content a {
+            color: #718075;
+            font-size: 14px;
+            line-height: 1.7;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-detail-content a:hover {
+            color: #2e7d32;
+        }
+
+        .contact-whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 24px;
+            padding: 13px 20px;
+            background: #e9f5eb;
+            color: #1b5e20;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 9px;
+            transition: .25s ease;
+        }
+
+        .contact-whatsapp-link:hover {
+            background: #1b5e20;
+            color: white;
+        }
+
+        /* FORM */
+        .contact-form-card .contact-card-intro {
+            margin-bottom: 24px;
+        }
+
+        .contact-form-field {
+            margin-bottom: 19px;
+        }
+
+        .contact-form-field label {
+            display: block;
+            color: #344a38;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .contact-form-field input,
+        .contact-form-field textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce5dc;
+            border-radius: 9px;
+            background: #fbfdfb;
+            color: #263b2a;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: .25s ease;
+        }
+
+        .contact-form-field input:focus,
+        .contact-form-field textarea:focus {
+            border-color: #2e7d32;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(46,125,50,.09);
+        }
+
+        .contact-form-field textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .contact-submit {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 9px;
+            background: #1b5e20;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .contact-submit:hover {
+            background: #134017;
+            transform: translateY(-2px);
+        }
+
+        .contact-submit:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .contact-form-note {
+            margin-top: 16px;
+            text-align: center;
+            color: #879389;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* FORM FEEDBACK */
+        .contact-feedback {
+            display: none;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .contact-feedback.success {
+            display: block;
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+
+        .contact-feedback.error {
+            display: block;
+            background: #fff0ed;
+            color: #a32d20;
+        }
+
+        /* BOTTOM MESSAGE */
+        .contact-bottom {
+            margin-top: 35px;
+            padding: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background: #eaf4eb;
+            border-radius: 15px;
+        }
+
+        .contact-bottom h3 {
+            color: #173b20;
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .contact-bottom p {
+            color: #637467;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .contact-bottom a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 13px 20px;
+            background: #1b5e20;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: .25s ease;
+        }
+
+        .contact-bottom a:hover {
+            background: #134017;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 850px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .contact-hero {
+                padding: 75px 20px;
+            }
+
+            .contact-section {
+                padding: 55px 0;
+            }
+
+            .contact-info-card,
+            .contact-form-card {
+                padding: 25px 20px;
+            }
+
+            .contact-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-bottom a {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="contact-page">
+
+<!-- SHARED HEADER -->
+<header class="main-header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <img src="images/logo.jpeg" alt="Pur En Lonyo Logo">
+            <div class="brand-text">
+                <strong>Pur En Lonyo</strong>
+                <span>Oil Seed Growers Cooperative</span>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="news.html">News & Updates</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <span class="contact-eyebrow">
+                <i class="fa-solid fa-comments"></i>
+                We're here to help
+            </span>
+
+            <h1>Let's Start a <span>Conversation.</span></h1>
+
+            <p>
+                Have a question about membership, agricultural activities,
+                partnerships or our cooperative? Get in touch with our team.
+                We would be glad to hear from you.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+        <div class="container">
+
+            <div class="contact-heading">
+                <span>Get in touch</span>
+                <h2>We'd Love to Hear From You</h2>
+                <p>
+                    Reach out using the contact details below or send us
+                    a message through the enquiry form.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+
+                <!-- CONTACT INFORMATION -->
+                <div class="contact-info-card">
+
+                    <h3>Contact Information</h3>
+
+                    <p class="contact-card-intro">
+                        Connect with Pur En Lonyo Cooperative for enquiries,
+                        support and collaboration.
+                    </p>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="contact-detail-content">
+                            <strong>Our Location</strong>
+                            <p>
+                                Agulutwoo Village, Itek Sub-County,<br>
+                                Lira District, Uganda.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="contact-detail-content">
+                            <strong>Phone / WhatsApp</strong>
+                            <a href="https://wa.me/256788852311"
+                               target="_blank" rel="noopener">
+                                +256 788 852 311
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="contact-detail-content">
+                            <strong>Email Address</strong>
+                            <a href="mailto:alyaoronad6@gmail.com">
+                                alyaoronad6@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div class="contact-detail-content">
+                            <strong>Working Hours</strong>
+                            <p>Monday – Friday: 8:00 AM – 5:00 PM</p>
+                        </div>
+                    </div>
+
+                    <a class="contact-whatsapp-link"
+                       href="https://wa.me/256788852311?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+                       target="_blank" rel="noopener">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Chat with us on WhatsApp
+                    </a>
+
+                </div>
+
+                <!-- CONTACT FORM -->
+                <div class="contact-form-card">
+
+                    <h3>Send Us a Message</h3>
+
+                    <p class="contact-card-intro">
+                        Complete the form below and our team will get back
+                        to you as soon as possible.
+                    </p>
+
+                    <div id="contactFeedback"
+                         class="contact-feedback"
+                         role="status"
+                         aria-live="polite"></div>
+
+                    <form id="contactForm"
+                          action="https://formspree.io/f/mdalwabj"
+                          method="POST">
+
+                        <input type="hidden" name="_subject"
+                               value="New Contact Enquiry - Pur En Lonyo Cooperative">
+
+                        <!-- Spam protection -->
+                        <input type="text" name="_gotcha"
+                               tabindex="-1" autocomplete="off"
+                               style="position:absolute;left:-9999px;"
+                               aria-hidden="true">
+
+                        <div class="contact-form-field">
+                            <label for="contactName">Full Name *</label>
+                            <input type="text" id="contactName"
+                                   name="Name"
+                                   placeholder="Enter your full name"
+                                   autocomplete="name"
+                                   required>
+                        </div>
+
+                        <div class="contact-form-field">
+                            <label for="contactEmail">Email Address *</label>
+                            <input type="email" id="contactEmail"
+                                   name="Email"
+                                   placeholder="example@email.com"
+                                   autocomplete="email"
+                                   required>
+                        </div>
+
+                        <div class="contact-form-field">
+                            <label for="contactPhone">Phone Number *</label>
+                            <input type="tel" id="contactPhone"
+                                   name="Phone"
+                                   placeholder="e.g. 07XXXXXXXX"
+                                   autocomplete="tel"
+                                   required>
+                        </div>
+
+                        <div class="contact-form-field">
+                            <label for="contactMessage">Your Message *</label>
+                            <textarea id="contactMessage"
+                                      name="Message"
+                                      placeholder="How can we help you?"
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="contact-submit"
+                                id="contactSubmit">
+
+                            <span id="contactButtonText">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Send Message
+                            </span>
+
+                            <span id="contactLoading" hidden>
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                Sending...
+                            </span>
+
+                        </button>
+
+                        <p class="contact-form-note">
+                            <i class="fa-solid fa-lock"></i>
+                            Your information is used to respond to your enquiry.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- WHATSAPP CTA -->
+            <div class="contact-bottom">
+                <div>
+                    <h3>Prefer a Direct Conversation?</h3>
+                    <p>
+                        Contact our cooperative team directly through WhatsApp
+                        for assistance and general enquiries.
+                    </p>
+                </div>
+
+                <a href="https://wa.me/256788852311"
+                   target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Message Us
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- SHARED FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="footer-container">
+
+            <div class="footer-column footer-about">
+                <div class="footer-brand">
+                    <img src="images/logo.jpeg" alt="Pur En Lonyo Logo">
+                    <h3>Pur En Lonyo</h3>
+                </div>
+
+                <p>
+                    Itek Sub-County Pur En Lonyo Oil Seed Growers
+                    Cooperative Society Ltd. Working together
+                    for stronger farmers, better markets and
+                    sustainable agricultural development.
+                </p>
+
+                <div class="footer-socials">
+                    <a href="https://wa.me/256788852311"
+                       target="_blank" rel="noopener"
+                       aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="news.html">News & Updates</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Activities</h3>
+                <ul>
+                    <li><a href="products.html">Produce Aggregation</a></li>
+                    <li><a href="products.html">Agricultural Inputs</a></li>
+                    <li><a href="about.html">Farmer Training</a></li>
+                    <li><a href="about.html">Farmer Empowerment</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Information</h3>
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Agulutwoo Village, Itek Sub-County,
+                    Lira District, Uganda.
+                </p>
+                <p>
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <a href="https://wa.me/256788852311"
+                       target="_blank" rel="noopener">
+                        +256 788 852 311
+                    </a>
+                </p>
+                <a href="https://wa.me/256788852311"
+                   class="footer-contact-btn"
+                   target="_blank" rel="noopener">
+                    Chat With Us <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 Itek Sub-County Pur En Lonyo Oil Seed
+                Growers Cooperative Society Limited. All rights reserved.
+            </p>
+            <p>Website developed by <strong>Ronald Alyao</strong></p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/256788852311"
+   class="whatsapp-float"
+   target="_blank" rel="noopener"
+   aria-label="Chat with us on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+
+    menuToggle.addEventListener("click", function () {
+        const isOpen = primaryNav.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+        menuToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    // Contact form submission
+    const contactForm = document.getElementById("contactForm");
+    const contactSubmit = document.getElementById("contactSubmit");
+    const contactButtonText = document.getElementById("contactButtonText");
+    const contactLoading = document.getElementById("contactLoading");
+    const contactFeedback = document.getElementById("contactFeedback");
+
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (!contactForm.reportValidity()) {
+            return;
+        }
+
+        contactSubmit.disabled = true;
+        contactButtonText.hidden = true;
+        contactLoading.hidden = false;
+
+        contactFeedback.className = "contact-feedback";
+        contactFeedback.textContent = "";
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Message submission failed.");
+            }
+
+            contactForm.reset();
+
+            contactFeedback.className = "contact-feedback success";
+            contactFeedback.textContent =
+                "Your message has been sent successfully. Thank you for contacting Pur En Lonyo Cooperative. Our team will get back to you.";
+
+            contactFeedback.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        } catch (error) {
+            contactFeedback.className = "contact-feedback error";
+            contactFeedback.textContent =
+                "We could not send your message. Please try again or contact us directly through WhatsApp.";
+        } finally {
+            contactSubmit.disabled = false;
+            contactButtonText.hidden = false;
+            contactLoading.hidden = true;
+        }
+    });
+</script>
+<script src="assistant.js"></script>
+
+</body>
+</html>

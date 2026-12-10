@@ -1,0 +1,2823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>News & Events | Pur En Lonyo Cooperative</title>
+
+    <meta name="description"
+          content="Stay updated with the latest news, activities, events and announcements from Pur En Lonyo Oil Seed Growers Cooperative Society.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* =========================================
+           NEWS & EVENTS PAGE
+        ========================================= */
+
+        .news-page {
+            background: #f7f9f7;
+            color: #27352b;
+        }
+
+        .news-page section {
+            padding: 85px 0;
+        }
+
+        .news-page .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* HERO */
+
+        .news-hero {
+            min-height: 410px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            background:
+                linear-gradient(90deg,
+                    rgba(10,39,23,.94),
+                    rgba(10,39,23,.62)),
+                url("images/farm-hero.jpeg") center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-hero::after {
+            content: "";
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            right: -100px;
+            bottom: -220px;
+        }
+
+        .news-hero-content {
+            max-width: 760px;
+            position: relative;
+            z-index: 1;
+            padding: 75px 0;
+        }
+
+        .news-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #c6e6b9;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .news-hero h1 {
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(40px, 5vw, 62px);
+            line-height: 1.13;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .news-hero p {
+            max-width: 620px;
+            color: #e1eae3;
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        .news-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #dce8df;
+        }
+
+        .news-breadcrumb a {
+            color: #b8df8b;
+        }
+
+        /* SECTION HEADINGS */
+
+        .news-section-heading {
+            max-width: 720px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .news-section-heading > span {
+            display: inline-block;
+            color: #347c40;
+            background: #eaf5eb;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .news-section-heading h2 {
+            font-family: "Manrope", sans-serif;
+            color: #193d25;
+            font-size: clamp(27px, 3.5vw, 38px);
+            line-height: 1.25;
+            margin-bottom: 13px;
+        }
+
+        .news-section-heading p {
+            color: #78847b;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* FEATURED NEWS */
+
+        .news-featured-section {
+            background: #fff;
+        }
+
+        .news-featured-layout {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .news-featured-slider {
+            position: relative;
+            min-height: 430px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #173b20;
+            box-shadow: 0 12px 35px rgba(20,60,30,.12);
+        }
+
+        .news-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .7s ease, visibility .7s ease;
+        }
+
+        .news-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .news-slide img {
+            width: 100%;
+            height: 100%;
+            min-height: 430px;
+            object-fit: cover;
+        }
+
+        .news-slide::after {
+            content: "";
+            position: absolute;
+            inset: 35% 0 0;
+            background: linear-gradient(transparent, rgba(0,0,0,.83));
+        }
+
+        .news-slide-caption {
+            position: absolute;
+            z-index: 2;
+            bottom: 35px;
+            left: 35px;
+            right: 35px;
+            color: #fff;
+        }
+
+        .news-slide-caption span {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: #2e7d32;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .news-slide-caption h3 {
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(21px, 3vw, 30px);
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .news-slide-caption p {
+            color: #e5eee6;
+            font-size: 13px;
+        }
+
+        .news-slider-controls {
+            position: absolute;
+            z-index: 4;
+            right: 25px;
+            top: 25px;
+            display: flex;
+            gap: 9px;
+        }
+
+        .news-slider-controls button {
+            width: 39px;
+            height: 39px;
+            border: 1px solid rgba(255,255,255,.5);
+            border-radius: 50%;
+            color: white;
+            background: rgba(0,0,0,.25);
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .news-slider-controls button:hover {
+            background: #2e7d32;
+            border-color: #2e7d32;
+        }
+
+        .news-slider-dots {
+            position: absolute;
+            z-index: 4;
+            bottom: 17px;
+            right: 35px;
+            display: flex;
+            gap: 7px;
+        }
+
+        .news-slider-dots button {
+            width: 8px;
+            height: 8px;
+            border: 0;
+            border-radius: 20px;
+            background: rgba(255,255,255,.5);
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .news-slider-dots button.active {
+            width: 24px;
+            background: #a5d6a7;
+        }
+
+        /* FEATURED SIDE PANEL */
+
+        .news-featured-info {
+            padding: 32px;
+            border-radius: 14px;
+            background: #f2f7f2;
+            border: 1px solid #e5eee5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .news-featured-info .news-side-label {
+            color: #39864a;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .news-featured-info h3 {
+            font-family: "Manrope", sans-serif;
+            color: #193d25;
+            font-size: 24px;
+            line-height: 1.35;
+            margin-bottom: 15px;
+        }
+
+        .news-featured-info > p {
+            color: #758078;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .news-featured-points {
+            list-style: none;
+            margin: 25px 0;
+            display: grid;
+            gap: 15px;
+        }
+
+        .news-featured-points li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: #536458;
+            font-size: 13px;
+        }
+
+        .news-featured-points i {
+            color: #328344;
+            margin-top: 4px;
+        }
+
+        .news-featured-info .news-read-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #287b3b;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        /* UPCOMING EVENTS */
+
+        .news-upcoming-section {
+            background: #f2f7f2;
+        }
+
+        .news-event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .news-event-card {
+            background: #fff;
+            border: 1px solid #e5ece5;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.035);
+            transition: .3s ease;
+        }
+
+        .news-event-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(25,75,40,.1);
+        }
+
+        .news-event-image {
+            height: 205px;
+            position: relative;
+            overflow: hidden;
+            background: #e8f0e8;
+        }
+
+        .news-event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .news-event-card:hover .news-event-image img {
+            transform: scale(1.06);
+        }
+
+        .news-event-date {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #fff;
+            color: #1b5e20;
+            border-radius: 8px;
+            padding: 9px 13px;
+            text-align: center;
+            min-width: 58px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.1);
+        }
+
+        .news-event-date strong {
+            display: block;
+            font-family: "Manrope", sans-serif;
+            font-size: 20px;
+            line-height: 1.2;
+        }
+
+        .news-event-date span {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .news-event-content {
+            padding: 24px;
+        }
+
+        .news-event-content .news-event-category {
+            color: #39864a;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .news-event-content h3 {
+            font-family: "Manrope", sans-serif;
+            color: #1c4728;
+            font-size: 18px;
+            margin: 9px 0;
+        }
+
+        .news-event-content > p {
+            color: #78847b;
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 48px;
+        }
+
+        .news-countdown {
+            display: flex;
+            gap: 8px;
+            margin: 18px 0;
+        }
+
+        .news-countdown div {
+            flex: 1;
+            text-align: center;
+            padding: 9px 4px;
+            border-radius: 7px;
+            background: #edf5ed;
+        }
+
+        .news-countdown strong {
+            display: block;
+            color: #1b5e20;
+            font-family: "Manrope", sans-serif;
+            font-size: 18px;
+        }
+
+        .news-countdown span {
+            display: block;
+            color: #758078;
+            font-size: 9px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .news-event-button {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border: 0;
+            border-radius: 6px;
+            background: #287b3b;
+            color: #fff;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .news-event-button:hover {
+            background: #1b5e20;
+        }
+
+        .news-empty-events {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            color: #78847b;
+            background: #fff;
+            border: 1px dashed #cbdaca;
+            border-radius: 12px;
+        }
+
+        /* LEADERSHIP ANNOUNCEMENT */
+
+        .news-leadership-section {
+            background: #fff;
+        }
+
+        .news-leadership-card {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            align-items: center;
+            gap: 45px;
+            padding: 40px;
+            border-radius: 15px;
+            background: #f2f7f2;
+            border: 1px solid #e5eee5;
+        }
+
+        .news-leadership-icon {
+            min-height: 250px;
+            border-radius: 12px;
+            background:
+                linear-gradient(rgba(15,55,27,.75), rgba(15,55,27,.75)),
+                url("images/farm-hero.jpeg") center/cover;
+            display: grid;
+            place-items: center;
+            color: #fff;
+        }
+
+        .news-leadership-icon i {
+            font-size: 75px;
+            color: #c6e6b9;
+        }
+
+        .news-leadership-content > span {
+            color: #39864a;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .news-leadership-content h2 {
+            text-align: left;
+            font-family: "Manrope", sans-serif;
+            color: #193d25;
+            font-size: clamp(24px, 3vw, 33px);
+            line-height: 1.3;
+            margin: 12px 0 15px;
+        }
+
+        .news-leadership-content p {
+            color: #758078;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .news-leadership-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            border-left: 3px solid #39864a;
+            border-radius: 5px;
+            background: #fff;
+            color: #607064;
+            font-size: 13px;
+        }
+
+        .news-leadership-note i {
+            color: #39864a;
+            margin-top: 3px;
+        }
+
+        /* PAST EVENTS */
+
+        .news-past-section {
+            background: #f5f8f5;
+        }
+
+        .news-past-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .news-past-card {
+            background: #fff;
+            border: 1px solid #e6ece6;
+            border-radius: 11px;
+            overflow: hidden;
+            transition: .3s ease;
+        }
+
+        .news-past-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(25,75,40,.08);
+        }
+
+        .news-past-image {
+            height: 185px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: #e8f0e8;
+        }
+
+        .news-past-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s ease;
+        }
+
+        .news-past-card:hover .news-past-image img {
+            transform: scale(1.06);
+        }
+
+        .news-past-image::after {
+            content: "\\f00e";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 23px;
+            background: rgba(13,50,24,.45);
+            opacity: 0;
+            transition: .3s ease;
+        }
+
+        .news-past-card:hover .news-past-image::after {
+            opacity: 1;
+        }
+
+        .news-past-content {
+            padding: 17px;
+        }
+
+        .news-past-content span {
+            color: #39864a;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .news-past-content h3 {
+            color: #1c4728;
+            font-family: "Manrope", sans-serif;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .news-gallery-action {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .news-gallery-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 23px;
+            border-radius: 7px;
+            background: #287b3b;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .news-gallery-button:hover {
+            background: #1b5e20;
+            transform: translateY(-3px);
+        }
+
+        /* CTA */
+
+        .news-cta {
+            padding: 65px 0;
+            background: linear-gradient(115deg, #174b28, #2e7d32);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-cta-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .news-cta-inner > div > span {
+            color: #bce5b8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .news-cta h2 {
+            color: #fff;
+            text-align: left;
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(23px, 3vw, 34px);
+            margin: 9px 0;
+        }
+
+        .news-cta p {
+            color: #e0eee2;
+            font-size: 14px;
+        }
+
+        .news-cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 22px;
+            background: #fff;
+            color: #1b5e20;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: .25s ease;
+        }
+
+        .news-cta-button:hover {
+            background: #e8f5e9;
+            transform: translateY(-3px);
+        }
+
+        /* EVENT MODAL */
+
+        .news-modal[hidden],
+        .news-lightbox[hidden] {
+            display: none !important;
+        }
+
+        .news-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0,0,0,.7);
+        }
+
+        .news-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            padding: 35px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 20px 55px rgba(0,0,0,.2);
+            text-align: center;
+            animation: newsModalIn .25s ease;
+        }
+
+        @keyframes newsModalIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .news-modal-close {
+            position: absolute;
+            top: 13px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            border: 0;
+            border-radius: 50%;
+            background: #edf5ed;
+            color: #1b5e20;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .news-modal-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 18px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e8f5e9;
+            color: #287b3b;
+            font-size: 23px;
+        }
+
+        .news-modal-content h2 {
+            color: #193d25;
+            font-family: "Manrope", sans-serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .news-modal-content p {
+            color: #78847b;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .news-modal-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: #287b3b;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* LIGHTBOX */
+
+        .news-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,.94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .news-lightbox img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .news-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,.15);
+            color: #fff;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* SCROLL REVEAL */
+
+        .news-reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .65s ease, transform .65s ease;
+        }
+
+        .news-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            .news-featured-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .news-featured-slider {
+                min-height: 400px;
+            }
+
+            .news-slide img {
+                min-height: 400px;
+            }
+
+            .news-event-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .news-past-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 768px) {
+            .news-page section {
+                padding: 65px 0;
+            }
+
+            .news-hero {
+                min-height: 360px;
+                text-align: center;
+            }
+
+            .news-hero-content {
+                margin: auto;
+            }
+
+            .news-hero p {
+                margin: auto;
+            }
+
+            .news-breadcrumb {
+                justify-content: center;
+            }
+
+            .news-event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-leadership-card {
+                grid-template-columns: 1fr;
+                padding: 25px;
+                gap: 25px;
+            }
+
+            .news-leadership-icon {
+                min-height: 190px;
+            }
+
+            .news-cta-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 520px) {
+            .news-hero h1 {
+                font-size: 38px;
+            }
+
+            .news-featured-slider,
+            .news-slide img {
+                min-height: 340px;
+            }
+
+            .news-slide-caption {
+                left: 20px;
+                right: 20px;
+                bottom: 30px;
+            }
+
+            .news-slide-caption h3 {
+                font-size: 21px;
+            }
+
+            .news-featured-info {
+                padding: 25px;
+            }
+
+            .news-past-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .news-past-image {
+                height: 140px;
+            }
+
+            .news-past-content {
+                padding: 13px;
+            }
+
+            .news-past-content h3 {
+                font-size: 12px;
+            }
+
+            .news-modal-content {
+                padding: 30px 22px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .news-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .news-slide,
+            .news-event-card,
+            .news-past-card {
+                transition: none;
+            }
+        }
+
+
+/* =========================================
+   EVENTS CALENDAR
+========================================= */
+
+.news-calendar-section {
+    background: #fff;
+}
+
+.news-calendar-wrapper {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    background: #f7faf7;
+    border: 1px solid #e5eee5;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(20,60,30,.06);
+}
+
+.news-calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.news-calendar-header h3 {
+    color: #193d25;
+    font-family: "Manrope", sans-serif;
+    font-size: 21px;
+}
+
+.news-calendar-header button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #dce9dc;
+    border-radius: 8px;
+    background: #fff;
+    color: #287b3b;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.news-calendar-header button:hover {
+    background: #287b3b;
+    color: #fff;
+}
+
+.news-calendar-weekdays,
+.news-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.news-calendar-weekdays {
+    margin-bottom: 12px;
+    color: #78847b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.news-calendar-days button,
+.news-calendar-days span {
+    min-height: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+}
+
+.news-calendar-days button {
+    border: 1px solid transparent;
+    background: #fff;
+    color: #35473a;
+    font: inherit;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.news-calendar-days button:hover {
+    border-color: #2e7d32;
+    color: #1b5e20;
+}
+
+.news-calendar-days button.today {
+    border-color: #2e7d32;
+    font-weight: 800;
+}
+
+.news-calendar-days button.has-event {
+    background: #e5f2e5;
+    color: #1b5e20;
+    font-weight: 800;
+    position: relative;
+}
+
+.news-calendar-days button.has-event::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #2e7d32;
+}
+
+.news-calendar-days button.selected {
+    background: #287b3b;
+    color: #fff;
+}
+
+.news-calendar-days button.selected::after {
+    background: #fff;
+}
+
+.news-calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 25px;
+    color: #78847b;
+    font-size: 12px;
+}
+
+.news-calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-dot {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.calendar-today { background: #fff; border: 2px solid #2e7d32; }
+.calendar-event { background: #2e7d32; }
+.calendar-selected { background: #287b3b; }
+
+.news-calendar-details {
+    margin-top: 25px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e5eee5;
+    border-left: 4px solid #2e7d32;
+    border-radius: 8px;
+}
+
+.calendar-detail-label {
+    color: #39864a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.news-calendar-details h4 {
+    margin: 8px 0;
+    color: #193d25;
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+}
+
+.news-calendar-details p {
+    color: #78847b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media(max-width: 520px) {
+    .news-calendar-wrapper {
+        padding: 17px 12px;
+    }
+
+    .news-calendar-weekdays,
+    .news-calendar-days {
+        gap: 4px;
+    }
+
+    .news-calendar-days button,
+    .news-calendar-days span {
+        min-height: 39px;
+        font-size: 12px;
+    }
+
+    .news-calendar-header h3 {
+        font-size: 17px;
+    }
+
+    .news-calendar-legend {
+        gap: 12px;
+    }
+}
+
+
+/* =========================================
+   FEATURED STORY
+========================================= */
+
+.news-story-section {
+    background: #f2f7f2;
+}
+
+.news-story-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    border: 1px solid #e5eee5;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(20,60,30,.06);
+}
+
+.news-story-image {
+    min-height: 350px;
+}
+
+.news-story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-story-content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.news-story-label {
+    color: #39864a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.news-story-content h2 {
+    color: #193d25;
+    font: 800 27px/1.3 "Manrope", sans-serif;
+    margin: 13px 0;
+}
+
+.news-story-content p {
+    color: #78847b;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+.news-story-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.news-story-actions a {
+    color: #287b3b;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* =========================================
+   ANNOUNCEMENTS
+========================================= */
+
+.news-announcements-section {
+    background: #fff;
+}
+
+.news-announcements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.news-announcement-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 25px;
+    background: #f7faf7;
+    border: 1px solid #e5eee5;
+    border-radius: 12px;
+    transition: .3s ease;
+}
+
+.news-announcement-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(25,75,40,.08);
+}
+
+.news-announcement-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #e5f2e5;
+    color: #287b3b;
+}
+
+.news-announcement-card span {
+    color: #39864a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.news-announcement-card h3 {
+    color: #193d25;
+    font: 700 17px "Manrope", sans-serif;
+    margin: 8px 0;
+}
+
+.news-announcement-card p {
+    color: #78847b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.news-announcement-card a {
+    color: #287b3b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+@media(max-width: 950px) {
+    .news-announcements-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 768px) {
+    .news-story-card {
+        grid-template-columns: 1fr;
+    }
+
+    .news-story-image {
+        min-height: 250px;
+        height: 250px;
+    }
+
+    .news-story-content {
+        padding: 25px;
+    }
+
+    .news-announcements-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+    </style>
+</head>
+
+<body class="news-page">
+
+<!-- =====================================
+     HEADER - SAME AS MEMBERSHIP PAGE
+===================================== -->
+
+<header class="main-header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <img src="images/logo.jpeg" alt="Pur En Lonyo Logo">
+
+            <div class="brand-text">
+                <strong>Pur En Lonyo</strong>
+                <span>Oil Seed Growers Cooperative</span>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="news.html" class="active">News & Updates</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- =====================================
+     HERO
+===================================== -->
+
+<section class="news-hero">
+    <div class="container">
+        <div class="news-hero-content">
+
+            <span class="news-eyebrow">
+                <i class="fa-regular fa-newspaper"></i>
+                Cooperative Newsroom
+            </span>
+
+            <h1>News & Events</h1>
+
+            <p>
+                Stay Updated With Cooperative Activities.
+                Follow our latest developments, farmer activities,
+                announcements and upcoming events.
+            </p>
+
+            <div class="news-breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>News & Events</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================
+     FEATURED NEWS
+===================================== -->
+
+<section class="news-featured-section">
+    <div class="container">
+
+        <div class="news-section-heading news-reveal">
+            <span>From Our Community</span>
+            <h2>Featured News</h2>
+            <p>
+                A look at the activities, achievements and moments
+                that continue to shape our cooperative.
+            </p>
+        </div>
+
+        <div class="news-featured-layout">
+
+            <div class="news-featured-slider news-reveal"
+                 id="news-slider">
+
+                <div class="news-slider-controls">
+                    <button type="button" id="news-prev"
+                            aria-label="Previous image">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button" id="news-next"
+                            aria-label="Next image">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="news-slide active">
+                    <img src="images/event1.jpeg"
+                         alt="Pur En Lonyo cooperative activity">
+
+                    <div class="news-slide-caption">
+                        <span>Cooperative Activities</span>
+                        <h3>Working Together for Stronger Farmers</h3>
+                        <p>Building opportunities through cooperation.</p>
+                    </div>
+                </div>
+
+                <div class="news-slide">
+                    <img src="images/past1.jpeg"
+                         alt="Farmers participating in cooperative activities">
+
+                    <div class="news-slide-caption">
+                        <span>Our Community</span>
+                        <h3>Supporting Farmers and Their Communities</h3>
+                        <p>Growing together through shared efforts.</p>
+                    </div>
+                </div>
+
+                <div class="news-slide">
+                    <img src="images/past2.jpeg"
+                         alt="Cooperative members">
+
+                    <div class="news-slide-caption">
+                        <span>Farmer Engagement</span>
+                        <h3>Strengthening Our Cooperative Network</h3>
+                        <p>Creating better opportunities for our members.</p>
+                    </div>
+                </div>
+
+                <div class="news-slide">
+                    <img src="images/past3.jpeg"
+                         alt="Pur En Lonyo cooperative event">
+
+                    <div class="news-slide-caption">
+                        <span>Our Progress</span>
+                        <h3>Moving Forward Through Cooperation</h3>
+                        <p>United for sustainable agricultural development.</p>
+                    </div>
+                </div>
+
+                <div class="news-slider-dots" id="news-slider-dots"></div>
+
+            </div>
+
+
+            <div class="news-featured-info news-reveal">
+
+                <span class="news-side-label">Our Cooperative Story</span>
+
+                <h3>Growing Together, Building Better Opportunities</h3>
+
+                <p>
+                    Pur En Lonyo Oil Seed Growers Cooperative Society
+                    brings farmers together to strengthen agricultural
+                    production, improve market access and encourage
+                    sustainable development.
+                </p>
+
+                <ul class="news-featured-points">
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Promoting collaboration among farmers.</span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Supporting agricultural knowledge and skills.</span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Creating better opportunities for members.</span>
+                    </li>
+                </ul>
+
+                <a href="about.html" class="news-read-link">
+                    Learn More About Us
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================
+     FEATURED STORY OF THE MONTH
+===================================== -->
+
+<section class="news-story-section">
+    <div class="container">
+
+        <div class="news-section-heading news-reveal">
+            <span>Our Monthly Highlight</span>
+            <h2>Featured Story of the Month</h2>
+            <p>Highlighting an important cooperative activity or achievement.</p>
+        </div>
+
+        <article class="news-story-card news-reveal">
+            <div class="news-story-image">
+                <img src="images/past12.jpeg"
+                     alt="Pur En Lonyo cooperative activity"
+                     loading="lazy">
+            </div>
+
+            <div class="news-story-content">
+                <span class="news-story-label">Cooperative Spotlight</span>
+                <h2>Growing Together Through Cooperation</h2>
+
+                <p>
+                    Our cooperative brings farmers together to share
+                    knowledge, strengthen agricultural activities and
+                    create better opportunities for members.
+                </p>
+
+                <p>
+                    Through participation and teamwork, members can
+                    contribute to the continued development of the society.
+                </p>
+
+                <div class="news-story-actions">
+                    <a href="https://wa.me/256788852311"
+                       target="_blank" rel="noopener">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Share on WhatsApp
+                    </a>
+
+                    <a href="about.html">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+
+<!-- =====================================
+     UPCOMING EVENTS
+===================================== -->
+
+<section class="news-upcoming-section">
+    <div class="container">
+
+        <div class="news-section-heading news-reveal">
+            <span>Mark Your Calendar</span>
+            <h2>Upcoming Events</h2>
+            <p>
+                Keep track of planned cooperative activities,
+                training sessions and important gatherings.
+            </p>
+        </div>
+
+        <div class="news-event-grid" id="news-upcoming-events">
+
+            <!--
+                To add another event, copy this card.
+
+                Change:
+                data-title
+                data-date (YYYY-MM-DD)
+                data-description
+                data-image
+
+                Use a future date for upcoming events.
+            -->
+
+            <article class="news-event-card news-reveal"
+                     data-event
+                     data-title="Farmers Training Workshop"
+                     data-date="2026-12-20"
+                     data-description="Modern farming skills training."
+                     data-image="images/event1.jpeg">
+
+                <div class="news-event-image">
+                    <img src="images/event1.jpeg"
+                         alt="Farmers training workshop">
+
+                    <div class="news-event-date">
+                        <strong>20</strong>
+                        <span>Dec</span>
+                    </div>
+                </div>
+
+                <div class="news-event-content">
+
+                    <span class="news-event-category">
+                        Training & Development
+                    </span>
+
+                    <h3>Farmers Training Workshop</h3>
+
+                    <p>
+                        Modern farming skills training.
+                    </p>
+
+                    <div class="news-countdown">
+                        <div>
+                            <strong class="count-days">--</strong>
+                            <span>Days</span>
+                        </div>
+
+                        <div>
+                            <strong class="count-hours">--</strong>
+                            <span>Hours</span>
+                        </div>
+
+                        <div>
+                            <strong class="count-minutes">--</strong>
+                            <span>Minutes</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="news-event-button"
+                            data-open-event>
+                        Event Details
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+
+                </div>
+            </article>
+
+        </div>
+
+        <div class="news-empty-events" id="news-empty-events">
+            <i class="fa-regular fa-calendar-check"></i>
+            <h3>No Upcoming Events</h3>
+            <p>Check back later for announcements of new activities.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================
+     EVENTS CALENDAR
+===================================== -->
+
+<section class="news-calendar-section" id="events-calendar">
+    <div class="container">
+
+        <div class="news-section-heading news-reveal">
+            <span>Plan Ahead</span>
+            <h2>Events Calendar</h2>
+            <p>
+                View scheduled cooperative activities and select a date
+                to see its event details.
+            </p>
+        </div>
+
+        <div class="news-calendar-wrapper news-reveal">
+
+            <div class="news-calendar-header">
+                <button type="button" id="calendar-prev" aria-label="Previous month">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <h3 id="calendar-month-year">Month Year</h3>
+
+                <button type="button" id="calendar-next" aria-label="Next month">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="news-calendar-weekdays">
+                <span>Sun</span><span>Mon</span><span>Tue</span>
+                <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+
+            <div class="news-calendar-days" id="calendar-days"></div>
+
+            <div class="news-calendar-legend">
+                <span><i class="calendar-dot calendar-today"></i> Today</span>
+                <span><i class="calendar-dot calendar-event"></i> Event</span>
+                <span><i class="calendar-dot calendar-selected"></i> Selected date</span>
+            </div>
+
+            <div class="news-calendar-details" id="calendar-details" aria-live="polite">
+                <span class="calendar-detail-label">Selected date</span>
+                <h4 id="calendar-selected-date">Select a date</h4>
+                <p id="calendar-event-description">
+                    Select a date on the calendar to view scheduled activities.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- =====================================
+     LEADERSHIP ANNOUNCEMENT
+===================================== -->
+
+<section class="news-leadership-section">
+    <div class="container">
+
+        <div class="news-section-heading news-reveal">
+            <span>Leadership & Governance</span>
+            <h2>Leadership Announcement</h2>
+            <p>
+                Updates and important information concerning
+                cooperative leadership and administration.
+            </p>
+        </div>
+
+        <div class="news-leadership-card news-reveal">
+
+            <div class="news-leadership-icon">
+                <i class="fa-solid fa-people-group"></i>
+            </div>
+
+            <div class="news-leadership-content">
+
+                <span>Cooperative Governance</span>
+
+                <h2>Stronger Leadership, Stronger Cooperation</h2>
+
+                <p>
+                    Effective leadership and member participation
+                    are important to the continued growth of
+                    Pur En Lonyo Oil Seed Growers Cooperative Society.
+                </p>
+
+                <p>
+                    Members are encouraged to remain informed,
+                    participate in cooperative activities and
+                    work together towards the society's objectives.
+                </p>
+
+                <div class="news-leadership-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>
+                        For official leadership announcements and
+                        further information, contact the cooperative
+                        through its official WhatsApp channel.
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================
+     COOPERATIVE ANNOUNCEMENTS
+===================================== -->
+
+<section class="news-announcements-section">
+    <div class="container">
+
+        <div class="news-section-heading news-reveal">
+            <span>Stay Informed</span>
+            <h2>Cooperative Announcements</h2>
+            <p>Important notices and information for cooperative members.</p>
+        </div>
+
+        <div class="news-announcements-grid">
+
+            <article class="news-announcement-card news-reveal">
+                <div class="news-announcement-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <span>Membership</span>
+                    <h3>Membership Information</h3>
+                    <p>
+                        Contact the cooperative for information about
+                        membership requirements and registration.
+                    </p>
+                    <a href="membership.html">Membership details
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <article class="news-announcement-card news-reveal">
+                <div class="news-announcement-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <div>
+                    <span>Cooperative Updates</span>
+                    <h3>Stay Connected</h3>
+                    <p>
+                        Members can contact the cooperative through
+                        its official WhatsApp channel for updates.
+                    </p>
+                    <a href="https://wa.me/256788852311"
+                       target="_blank" rel="noopener">
+                        Contact the cooperative
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <article class="news-announcement-card news-reveal">
+                <div class="news-announcement-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <span>Agriculture</span>
+                    <h3>Farmer Development</h3>
+                    <p>
+                        Follow cooperative communication channels
+                        for information about agricultural activities.
+                    </p>
+                    <a href="about.html">About our activities
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- =====================================
+     PAST EVENTS
+===================================== -->
+
+<section class="news-past-section" id="past-events">
+    <div class="container">
+
+        <div class="news-section-heading news-reveal">
+            <span>Our Journey</span>
+            <h2>Past Events & Activities</h2>
+            <p>
+                Explore memories from previous cooperative
+                gatherings, farmer activities and community events.
+            </p>
+        </div>
+
+        <div class="news-past-grid" id="news-past-grid">
+
+            <!-- Automatically archived events will be added here. -->
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past1.jpeg"
+                         alt="Previous cooperative activity"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Cooperative Activity</span>
+                    <h3>Farmers Working Together</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past2.jpeg"
+                         alt="Previous farmer gathering"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Member Engagement</span>
+                    <h3>Cooperative Member Gathering</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past3.jpeg"
+                         alt="Past cooperative event"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Community</span>
+                    <h3>Community Participation</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past4.jpeg"
+                         alt="Cooperative members at an event"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Cooperative Events</span>
+                    <h3>Our Cooperative Activities</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past5.jpeg"
+                         alt="Farmer activity"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Farmer Development</span>
+                    <h3>Supporting Our Farmers</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past6.jpeg"
+                         alt="Past cooperative gathering"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Member Activities</span>
+                    <h3>Working Towards Progress</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past7.jpeg"
+                         alt="Cooperative event"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Community Activities</span>
+                    <h3>Building Stronger Communities</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past8.jpeg"
+                         alt="Cooperative members"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Our Journey</span>
+                    <h3>Memories From Our Activities</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past9.jpeg"
+                         alt="Past farmer activity"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Farmer Engagement</span>
+                    <h3>Strengthening Cooperation</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past10.jpeg"
+                         alt="Cooperative activity"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Cooperative Progress</span>
+                    <h3>Growing Through Teamwork</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past11.jpeg"
+                         alt="Previous cooperative event"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Our Community</span>
+                    <h3>Shared Experiences</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past12.jpeg"
+                         alt="Previous cooperative event"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Past Events</span>
+                    <h3>Celebrating Our Progress</h3>
+                </div>
+            </article>
+
+            <article class="news-past-card news-reveal">
+                <div class="news-past-image">
+                    <img src="images/past13.jpeg"
+                         alt="Cooperative community activity"
+                         loading="lazy">
+                </div>
+                <div class="news-past-content">
+                    <span>Cooperative Memories</span>
+                    <h3>Moments From Our Journey</h3>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="news-gallery-action news-reveal">
+            <a href="gallery.html" class="news-gallery-button">
+                <i class="fa-regular fa-images"></i>
+                View More Memories
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================
+     CALL TO ACTION
+===================================== -->
+
+<section class="news-cta">
+    <div class="container">
+
+        <div class="news-cta-inner">
+
+            <div>
+                <span>STAY CONNECTED</span>
+
+                <h2>Be Part of Our Cooperative Journey</h2>
+
+                <p>
+                    Contact us for updates, enquiries and information
+                    about our cooperative activities.
+                </p>
+            </div>
+
+            <a href="https://wa.me/256788852311"
+               class="news-cta-button"
+               target="_blank"
+               rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i>
+                Contact Us
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================
+     EVENT DETAILS MODAL
+===================================== -->
+
+<div class="news-modal" id="news-event-modal" hidden>
+    <div class="news-modal-content">
+
+        <button type="button" class="news-modal-close"
+                id="news-modal-close" aria-label="Close modal">
+            &times;
+        </button>
+
+        <div class="news-modal-icon">
+            <i class="fa-regular fa-calendar-check"></i>
+        </div>
+
+        <h2 id="news-modal-title">Event Details</h2>
+
+        <p id="news-modal-description"></p>
+
+        <a href="https://wa.me/256788852311"
+           class="news-modal-whatsapp"
+           target="_blank"
+           rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+            Enquire on WhatsApp
+        </a>
+
+
+          <a href="#" class="news-modal-whatsapp"
+            id="news-share-event"
+            target="_blank"
+            rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i>
+              Share Event
+          </a>
+
+
+    </div>
+</div>
+
+
+<!-- =====================================
+     IMAGE LIGHTBOX
+===================================== -->
+
+<div class="news-lightbox" id="news-lightbox" hidden>
+
+    <button type="button" class="news-lightbox-close"
+            id="news-lightbox-close" aria-label="Close image">
+        &times;
+    </button>
+
+    <img src="" alt="Expanded cooperative event image"
+         id="news-lightbox-image">
+
+</div>
+
+
+<!-- =====================================
+     FOOTER - SAME AS MEMBERSHIP PAGE
+===================================== -->
+
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="footer-container">
+
+            <div class="footer-column footer-about">
+
+                <div class="footer-brand">
+                    <img src="images/logo.jpeg" alt="Pur En Lonyo Logo">
+                    <h3>Pur En Lonyo</h3>
+                </div>
+
+                <p>
+                    Itek Sub-County Pur En Lonyo Oil Seed Growers
+                    Cooperative Society Ltd. Working together
+                    for stronger farmers, better markets and
+                    sustainable agricultural development.
+                </p>
+
+                <div class="footer-socials">
+                    <a href="https://wa.me/256788852311"
+                       target="_blank" rel="noopener"
+                       aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="news.html">News & Updates</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Activities</h3>
+
+                <ul>
+                    <li><a href="products.html">Produce Aggregation</a></li>
+                    <li><a href="products.html">Agricultural Inputs</a></li>
+                    <li><a href="about.html">Farmer Training</a></li>
+                    <li><a href="about.html">Farmer Empowerment</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Information</h3>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Agulutwoo Village, Itek Sub-County,
+                    Lira District, Uganda.
+                </p>
+
+                <p>
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <a href="https://wa.me/256788852311"
+                       target="_blank" rel="noopener">
+                        +256 788 852 311
+                    </a>
+                </p>
+
+                <a href="https://wa.me/256788852311"
+                   class="footer-contact-btn"
+                   target="_blank" rel="noopener">
+                    Chat With Us
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 Itek Sub-County Pur En Lonyo Oil Seed
+                Growers Cooperative Society Limited. All rights reserved.
+            </p>
+
+            <p>Website developed by <strong>Ronald Alyao</strong></p>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- =====================================
+     WHATSAPP FLOATING BUTTON
+===================================== -->
+
+<a href="https://wa.me/256788852311"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat with Pur En Lonyo on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<!-- =====================================
+     MOBILE NAVIGATION
+===================================== -->
+
+<script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+
+    if (menuToggle && primaryNav) {
+        menuToggle.addEventListener("click", () => {
+            const isOpen = primaryNav.classList.toggle("open");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+        });
+    }
+</script>
+
+
+<!-- =====================================
+     NEWS PAGE FUNCTIONALITY
+===================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================
+       FEATURED NEWS SLIDER
+    ===================================== */
+
+    const slides = [...document.querySelectorAll(".news-slide")];
+    const dotsContainer = document.getElementById("news-slider-dots");
+    const slider = document.getElementById("news-slider");
+
+    let currentSlide = 0;
+    let sliderInterval = null;
+
+    function showSlide(index) {
+        if (!slides.length) return;
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentSlide);
+        });
+
+        dotsContainer?.querySelectorAll("button").forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentSlide);
+        });
+    }
+
+    function stopSlider() {
+        clearInterval(sliderInterval);
+        sliderInterval = null;
+    }
+
+    function startSlider() {
+        if (slides.length < 2 || sliderInterval) return;
+
+        sliderInterval = setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+    }
+
+    if (slides.length && dotsContainer) {
+        slides.forEach((slide, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.setAttribute("aria-label", `Show slide ${index + 1}`);
+
+            dot.addEventListener("click", () => {
+                showSlide(index);
+                stopSlider();
+                startSlider();
+            });
+
+            dotsContainer.appendChild(dot);
+        });
+
+        document.getElementById("news-next")?.addEventListener("click", () => {
+            showSlide(currentSlide + 1);
+            stopSlider();
+            startSlider();
+        });
+
+        document.getElementById("news-prev")?.addEventListener("click", () => {
+            showSlide(currentSlide - 1);
+            stopSlider();
+            startSlider();
+        });
+
+        slider?.addEventListener("mouseenter", stopSlider);
+        slider?.addEventListener("mouseleave", startSlider);
+
+        showSlide(0);
+        startSlider();
+    }
+
+
+    /* =====================================
+       DATE HELPERS
+    ===================================== */
+
+    function getEventDate(value) {
+        if (!value) return null;
+
+        const parts = value.split("-").map(Number);
+
+        if (parts.length !== 3 || parts.some(Number.isNaN)) {
+            return null;
+        }
+
+        const date = new Date(parts[0], parts[1] - 1, parts[2]);
+
+        if (
+            date.getFullYear() !== parts[0] ||
+            date.getMonth() !== parts[1] - 1 ||
+            date.getDate() !== parts[2]
+        ) {
+            return null;
+        }
+
+        return date;
+    }
+
+    function formatDate(date) {
+        return date.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    function getEventExpiry(date) {
+        const expiry = new Date(date);
+        expiry.setDate(expiry.getDate() + 1);
+        expiry.setHours(0, 0, 0, 0);
+        return expiry;
+    }
+
+
+    /* =====================================
+       EVENT ARCHIVING AND COUNTDOWN
+    ===================================== */
+
+    const upcomingContainer =
+        document.getElementById("news-upcoming-events");
+
+    const pastContainer =
+        document.getElementById("news-past-grid");
+
+    const emptyEvents =
+        document.getElementById("news-empty-events");
+
+    function createPastEventCard(card) {
+        if (card.dataset.archived === "true") return;
+
+        const title = card.dataset.title || "Cooperative Event";
+        const image = card.dataset.image || "images/event1.jpeg";
+        const date = getEventDate(card.dataset.date);
+
+        const archiveCard = document.createElement("article");
+        archiveCard.className = "news-past-card news-reveal";
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "news-past-image";
+
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = title;
+        img.loading = "lazy";
+
+        const content = document.createElement("div");
+        content.className = "news-past-content";
+
+        const dateLabel = document.createElement("span");
+        dateLabel.textContent = date ? formatDate(date) : "Previous Event";
+
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+
+        imageWrap.appendChild(img);
+        content.append(dateLabel, heading);
+        archiveCard.append(imageWrap, content);
+
+        imageWrap.addEventListener("click", () => {
+            openLightbox(image);
+        });
+
+        // New archive cards are immediately visible.
+        archiveCard.classList.add("visible");
+
+        pastContainer?.prepend(archiveCard);
+        card.dataset.archived = "true";
+        card.remove();
+    }
+
+    function updateEventCards() {
+        if (!upcomingContainer) return;
+
+        const now = new Date();
+
+        upcomingContainer.querySelectorAll("[data-event]").forEach(card => {
+            const date = getEventDate(card.dataset.date);
+
+            if (!date) {
+                card.remove();
+                return;
+            }
+
+            if (now >= getEventExpiry(date)) {
+                createPastEventCard(card);
+                return;
+            }
+
+            const diff = Math.max(0, getEventExpiry(date).getTime() - now.getTime());
+
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff % 86400000) / 3600000);
+            const minutes = Math.floor((diff % 3600000) / 60000);
+
+            const dayElement = card.querySelector(".count-days");
+            const hourElement = card.querySelector(".count-hours");
+            const minuteElement = card.querySelector(".count-minutes");
+
+            if (dayElement) dayElement.textContent = days;
+            if (hourElement) hourElement.textContent = hours;
+            if (minuteElement) minuteElement.textContent = minutes;
+
+            const dateBadge = card.querySelector(".news-event-date");
+
+            if (dateBadge) {
+                dateBadge.querySelector("strong").textContent =
+                    date.getDate();
+
+                dateBadge.querySelector("span").textContent =
+                    date.toLocaleDateString("en-GB", { month: "short" });
+            }
+        });
+
+        const remaining =
+            upcomingContainer.querySelectorAll("[data-event]").length;
+
+        if (emptyEvents) {
+            emptyEvents.style.display = remaining === 0 ? "block" : "none";
+        }
+
+        upcomingContainer.style.display =
+            remaining === 0 ? "none" : "grid";
+    }
+
+    updateEventCards();
+
+    // Refresh countdowns and archive expired events while the page is open.
+    setInterval(updateEventCards, 60000);
+
+
+    /* =====================================
+       EVENT MODAL AND WHATSAPP SHARING
+    ===================================== */
+
+    const eventModal = document.getElementById("news-event-modal");
+    const shareEvent = document.getElementById("news-share-event");
+
+    function openEventModal(title, description, date, image) {
+        document.getElementById("news-modal-title").textContent = title;
+
+        document.getElementById("news-modal-description").textContent =
+            `${description}\n\nEvent date: ${formatDate(date)}`;
+
+        const message =
+            `Pur En Lonyo Cooperative - Event Announcement\n\n` +
+            `${title}\n${description}\nDate: ${formatDate(date)}\n\n` +
+            `Contact: https://wa.me/256788852311`;
+
+        if (shareEvent) {
+            shareEvent.href =
+                "https://wa.me/?text=" + encodeURIComponent(message);
+        }
+
+        eventModal.hidden = false;
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeEventModal() {
+        if (!eventModal) return;
+
+        eventModal.hidden = true;
+        document.body.style.overflow = "";
+    }
+
+    // Event buttons use delegated handling so dynamically retained cards work.
+    upcomingContainer?.addEventListener("click", event => {
+        const button = event.target.closest("[data-open-event]");
+        if (!button) return;
+
+        const card = button.closest("[data-event]");
+        if (!card) return;
+
+        const date = getEventDate(card.dataset.date);
+        if (!date) return;
+
+        openEventModal(
+            card.dataset.title || "Cooperative Event",
+            card.dataset.description || "",
+            date,
+            card.dataset.image || "images/event1.jpeg"
+        );
+    });
+
+    document.getElementById("news-modal-close")
+        ?.addEventListener("click", closeEventModal);
+
+    eventModal?.addEventListener("click", event => {
+        if (event.target === eventModal) closeEventModal();
+    });
+
+
+    /* =====================================
+       EVENTS CALENDAR
+    ===================================== */
+
+    const calendarDays = document.getElementById("calendar-days");
+    const calendarTitle = document.getElementById("calendar-month-year");
+    const selectedDateTitle =
+        document.getElementById("calendar-selected-date");
+
+    const selectedDateDescription =
+        document.getElementById("calendar-event-description");
+
+    let calendarDate = new Date();
+    calendarDate = new Date(
+        calendarDate.getFullYear(),
+        calendarDate.getMonth(),
+        1
+    );
+
+    let selectedDate = new Date();
+
+    function getAllEvents() {
+        return [...document.querySelectorAll("[data-event]")].map(card => ({
+            title: card.dataset.title || "Cooperative Event",
+            description: card.dataset.description || "",
+            date: card.dataset.date,
+            parsedDate: getEventDate(card.dataset.date)
+        })).filter(event => event.parsedDate);
+    }
+
+    function sameDay(first, second) {
+        return first.getFullYear() === second.getFullYear() &&
+            first.getMonth() === second.getMonth() &&
+            first.getDate() === second.getDate();
+    }
+
+    function showSelectedDate(date) {
+        selectedDate = new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate()
+        );
+
+        selectedDateTitle.textContent = formatDate(selectedDate);
+
+        const matches = getAllEvents().filter(event =>
+            sameDay(event.parsedDate, selectedDate)
+        );
+
+        if (matches.length) {
+            selectedDateDescription.textContent = matches
+                .map(event => `${event.title}: ${event.description}`)
+                .join(" | ");
+        } else {
+            selectedDateDescription.textContent =
+                "No scheduled cooperative activities for this date.";
+        }
+
+        renderCalendar();
+    }
+
+    function renderCalendar() {
+        if (!calendarDays || !calendarTitle) return;
+
+        const year = calendarDate.getFullYear();
+        const month = calendarDate.getMonth();
+
+        calendarTitle.textContent = calendarDate.toLocaleDateString(
+            "en-GB",
+            { month: "long", year: "numeric" }
+        );
+
+        calendarDays.innerHTML = "";
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        const today = new Date();
+        const events = getAllEvents();
+
+        for (let blank = 0; blank < firstDay; blank++) {
+            const empty = document.createElement("span");
+            calendarDays.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const date = new Date(year, month, day);
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.textContent = day;
+            button.setAttribute("aria-label", formatDate(date));
+
+            if (sameDay(date, today)) button.classList.add("today");
+            if (sameDay(date, selectedDate)) button.classList.add("selected");
+
+            const hasEvent = events.some(event =>
+                sameDay(event.parsedDate, date)
+            );
+
+            if (hasEvent) button.classList.add("has-event");
+
+            button.addEventListener("click", () => {
+                showSelectedDate(date);
+            });
+
+            calendarDays.appendChild(button);
+        }
+    }
+
+    document.getElementById("calendar-prev")
+        ?.addEventListener("click", () => {
+            calendarDate.setMonth(calendarDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+    document.getElementById("calendar-next")
+        ?.addEventListener("click", () => {
+            calendarDate.setMonth(calendarDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+    renderCalendar();
+    showSelectedDate(selectedDate);
+
+
+    /* =====================================
+       IMAGE LIGHTBOX
+    ===================================== */
+
+    const lightbox = document.getElementById("news-lightbox");
+    const lightboxImage = document.getElementById("news-lightbox-image");
+
+    function openLightbox(src) {
+        if (!lightbox || !lightboxImage) return;
+
+        lightboxImage.src = src;
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        if (!lightbox || !lightboxImage) return;
+
+        lightbox.hidden = true;
+        lightboxImage.src = "";
+
+        if (!eventModal || eventModal.hidden) {
+            document.body.style.overflow = "";
+        }
+    }
+
+    document.querySelectorAll(".news-past-image").forEach(imageWrap => {
+        imageWrap.addEventListener("click", () => {
+            const img = imageWrap.querySelector("img");
+            if (img) openLightbox(img.src);
+        });
+    });
+
+    document.getElementById("news-lightbox-close")
+        ?.addEventListener("click", closeLightbox);
+
+    lightbox?.addEventListener("click", event => {
+        if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeEventModal();
+            closeLightbox();
+        }
+    });
+
+
+    /* =====================================
+       SCROLL REVEAL
+    ===================================== */
+
+    const revealElements = document.querySelectorAll(".news-reveal");
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, observerInstance) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observerInstance.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(element => observer.observe(element));
+    } else {
+        revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+});
+
+</script>
+<script src="assistant.js"></script>
+
+</body>
+</html>
