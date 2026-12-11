@@ -5,7 +5,7 @@
 ========================================= */
 
 (function () {
-    const whatsapp = "https://wa.me/256788852311";
+    const whatsapp = "https://wa.me/256778763337";
 
     const faqs = [
         {
