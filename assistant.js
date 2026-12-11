@@ -40,7 +40,7 @@
         },
         {
             keywords: ["phone", "telephone", "contact", "call", "whatsapp"],
-            answer: "You can reach the cooperative on +256 788 852 311 through WhatsApp.",
+            answer: "You can reach the cooperative on +256778763337 through WhatsApp.",
             link: whatsapp,
             linkText: "Chat on WhatsApp"
         },
